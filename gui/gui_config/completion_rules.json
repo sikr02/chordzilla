@@ -1,0 +1,34 @@
+{
+  "rules":[
+    {
+      "name": "brackets1",
+      "pattern": "\\(",
+      "insert": ")",
+      "key_pressed": true
+    },
+    {
+      "name": "brackets2",
+      "pattern": "\\[",
+      "insert": "]",
+      "key_pressed": true
+    },
+    {
+      "name": "brackets3",
+      "pattern": "\\{",
+      "insert": "}",
+      "key_pressed": true
+    },
+    {
+      "name": "verse",
+      "pattern": "^\\s*\\{sov:.*\\}\\s*$",
+      "insert": "\n\n{eov}",
+      "enter_pressed": true
+    },
+    {
+      "name": "chorus",
+      "pattern": "^\\s*\\{soc:.*\\}\\s*$",
+      "insert": "\n\n{eoc}",
+      "enter_pressed": true
+    }
+  ]
+}

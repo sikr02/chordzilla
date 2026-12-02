@@ -1,0 +1,88 @@
+{
+  "rules":[
+    {
+      "name": "chords",
+      "pattern": "(\\[)(.*?)(\\])",
+      "color": "#00AA00",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "chord_brackets",
+      "pattern": "(\\[)(.*?)(\\])",
+      "color": "#777777",
+      "groups": [1, 3],
+      "bold": true
+    },
+    {
+      "name": "title",
+      "pattern": "(\\{title: )(.*?)(\\})",
+      "color": "#990000",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "title_title",
+      "pattern": "(\\{title: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "verse_start",
+      "pattern": "(\\{sov: )(.*?)(\\})",
+      "color": "#880088",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "verse_title",
+      "pattern": "(\\{sov: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "verse_end",
+      "pattern": "\\{eov\\}",
+      "color": "#880088",
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "chorus_start",
+      "pattern": "(\\{soc: )(.*?)(\\})",
+      "color": "#DD00AA",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "chorus_title",
+      "pattern": "(\\{soc: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "chorus_end",
+      "pattern": "\\{eoc\\}",
+      "color": "#DD00AA",
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "bold_block",
+      "pattern": "(\\{c: )(.*?)(\\})",
+      "color": "#AA00AA",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "bold_block_title",
+      "pattern": "(\\{c: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    }
+  ]
+}
