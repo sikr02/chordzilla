@@ -28,15 +28,23 @@ def from_chordpro(chordpro_text: str) -> Document:
 
     # Parse bpm
     bpm_match = BPM_MATCH.search(chordpro_text)
-    bpm = float(bpm_match.group(2)) if bpm_match else None
+    bpm = None
+    if bpm_match is not None:
+        try:
+            bpm = float(bpm_match.group(2))
+        except ValueError:
+            bpm = None
     # print(f"BPM: {bpm}")
 
     # Parse duration
     duration_match = DURATION_MATCH.search(chordpro_text)
     duration = duration_match.group(2) if duration_match else None
     if duration:
-        split_time = [int(i) for i in duration.split(":")]
-        duration = timedelta(minutes=split_time[0], seconds=split_time[1])
+        try:
+            split_time = [int(i) for i in duration.split(":")]
+            duration = timedelta(minutes=split_time[0], seconds=split_time[1]) if len(split_time) == 2 else None
+        except ValueError:
+            duration = None
     # print(f"Duration: {duration}")
 
     sections = []
@@ -73,8 +81,9 @@ def from_chordpro(chordpro_text: str) -> Document:
                 sections.append(current_section)
             else:
                 # End match
-                current_section.lines = current_lines.copy()
-                current_lines.clear()
+                if current_section is not None:
+                    current_section.lines = current_lines.copy()
+                    current_lines.clear()
                 current_section = None
         else:
             # Normal line

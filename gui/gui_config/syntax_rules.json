@@ -29,6 +29,48 @@
       "bold": true
     },
     {
+      "name": "key",
+      "pattern": "(\\{key: )(.*?)(\\})",
+      "color": "#990000",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "key_text",
+      "pattern": "(\\{key: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "tempo",
+      "pattern": "(\\{tempo: )(.*?)(\\})",
+      "color": "#990000",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "tempo_text",
+      "pattern": "(\\{tempo: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
+      "name": "duration",
+      "pattern": "(\\{duration: )(.*?)(\\})",
+      "color": "#990000",
+      "groups": [1, 3],
+      "bold": true,
+      "italic": true
+    },
+    {
+      "name": "duration_text",
+      "pattern": "(\\{duration: )(.*?)(\\})",
+      "groups": [2],
+      "bold": true
+    },
+    {
       "name": "verse_start",
       "pattern": "(\\{sov: )(.*?)(\\})",
       "color": "#880088",

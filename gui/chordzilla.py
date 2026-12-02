@@ -25,7 +25,7 @@ class Chordzilla(QMainWindow):
         # self.ui.textButton.clicked.connect(lambda _: self.ui.stackedWidget.setCurrentWidget(self.ui.text))
         # self.ui.visualButton.clicked.connect(lambda _: self.ui.stackedWidget.setCurrentWidget(self.ui.visual))
 
-        self.ui.editor.ui.plainTextEdit.textChanged.connect(lambda: self.ui.visual_editor.ui.textEdit.setDocumentModel(from_chordpro(self.ui.editor.get_text())))
+        self.ui.editor.ui.plainTextEdit.textChanged.connect(lambda: self.ui.visual_editor.ui.textEdit.setDocumentModel(from_chordpro(self.ui.editor.get_text()), clearUndoStack=False))
         self.ui.visual_editor.ui.textEdit.chordMoved.connect(lambda: self.ui.editor.set_text(to_chordpro(self.ui.visual_editor.ui.textEdit.get_song())))
 
     @Slot()
