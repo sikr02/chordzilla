@@ -1,6 +1,5 @@
 import re
 from pathlib import Path
-
 from chordpro import PdfRenderer, parse
 
 from gui.model.model import *
@@ -184,3 +183,7 @@ def to_pdf(text: Document | str, filepath: Path) -> None:
     doc.build(story, onFirstPage=footer_cb, onLaterPages=footer_cb)
     pdf_bytes = buf.getvalue()
     filepath.write_bytes(pdf_bytes)
+
+
+def from_pdf(filepath: Path):
+    pass
