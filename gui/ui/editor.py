@@ -27,15 +27,25 @@ class Ui_Editor(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
-        self.toolButton = QToolButton(Editor)
-        self.toolButton.setObjectName(u"toolButton")
+        self.edit_title_button = QToolButton(Editor)
+        self.edit_title_button.setObjectName(u"edit_title_button")
 
-        self.horizontalLayout.addWidget(self.toolButton)
+        self.horizontalLayout.addWidget(self.edit_title_button)
 
-        self.toolButton_2 = QToolButton(Editor)
-        self.toolButton_2.setObjectName(u"toolButton_2")
+        self.edit_key_button = QToolButton(Editor)
+        self.edit_key_button.setObjectName(u"edit_key_button")
 
-        self.horizontalLayout.addWidget(self.toolButton_2)
+        self.horizontalLayout.addWidget(self.edit_key_button)
+
+        self.edit_tempo_button = QToolButton(Editor)
+        self.edit_tempo_button.setObjectName(u"edit_tempo_button")
+
+        self.horizontalLayout.addWidget(self.edit_tempo_button)
+
+        self.edit_duration_button = QToolButton(Editor)
+        self.edit_duration_button.setObjectName(u"edit_duration_button")
+
+        self.horizontalLayout.addWidget(self.edit_duration_button, 0, Qt.AlignmentFlag.AlignLeft)
 
         self.line = QFrame(Editor)
         self.line.setObjectName(u"line")
@@ -68,8 +78,10 @@ class Ui_Editor(object):
 
     def retranslateUi(self, Editor):
         Editor.setWindowTitle(QCoreApplication.translate("Editor", u"Form", None))
-        self.toolButton.setText(QCoreApplication.translate("Editor", u"Format", None))
-        self.toolButton_2.setText(QCoreApplication.translate("Editor", u"Format", None))
+        self.edit_title_button.setText(QCoreApplication.translate("Editor", u"Edit Title", None))
+        self.edit_key_button.setText(QCoreApplication.translate("Editor", u"Edit Key", None))
+        self.edit_tempo_button.setText(QCoreApplication.translate("Editor", u"Edit Tempo", None))
+        self.edit_duration_button.setText(QCoreApplication.translate("Editor", u"Edit Duration", None))
         self.toolButton_3.setText("")
     # retranslateUi
 

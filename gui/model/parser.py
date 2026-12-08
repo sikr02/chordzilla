@@ -100,7 +100,8 @@ def from_chordpro(chordpro_text: str) -> Document:
                 new_line = Line(text=line)
             current_lines.append(new_line)
     if len(current_lines) > 0:
-        current_section.lines = current_lines.copy()
+        if current_section is not None:
+            current_section.lines = current_lines.copy()
     return Document(
         title=title,
         key=key,

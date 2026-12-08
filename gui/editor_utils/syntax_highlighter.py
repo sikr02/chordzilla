@@ -9,6 +9,7 @@ class ChordProSyntaxHighlighter(QSyntaxHighlighter):
         super().__init__(document)
         self.json_file = json_file
         self.rules = []
+        self.rule_names = {}
         self.load_rules(json_file=json_file)
 
     def load_rules(self, json_file: Path):
@@ -23,6 +24,7 @@ class ChordProSyntaxHighlighter(QSyntaxHighlighter):
             groups = rule.get("groups")
 
             self.add_rule(
+                name=rule["name"],
                 pattern=pattern,
                 color=color,
                 groups=groups,
@@ -31,7 +33,7 @@ class ChordProSyntaxHighlighter(QSyntaxHighlighter):
                 underline=rule.get("underline", False)
             )
 
-    def add_rule(self, pattern, color, groups=None, bold=False, italic=False, underline=False):
+    def add_rule(self, name, pattern, color, groups=None, bold=False, italic=False, underline=False):
         fmt = QTextCharFormat()
         fmt.setForeground(QColor(color))
 
@@ -44,7 +46,8 @@ class ChordProSyntaxHighlighter(QSyntaxHighlighter):
         if underline:
             fmt.setFontUnderline(True)
 
-        self.rules.append((
+        self.rule_names[name] = len(self.rules)  # Store index
+        self.rules.append((  # Append new rule => len(self.rules) += 1
             pattern,
             fmt,
             groups

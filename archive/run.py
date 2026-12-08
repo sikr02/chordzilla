@@ -4,8 +4,8 @@ from pathlib import Path
 from song import SongDocx
 
 
-SOURCE_PATH = Path(r"C:\Users\Simon\Desktop\EJ\Martinushaus\25\Martinushaus_Noten_25.docx")
-DESTINATION_PATH = Path(__file__).parent / "chordpro_docs"
+SOURCE_PATH = Path(r"C:\Users\Simon\Desktop\EJ\Martinushaus\26\Martinushaus_Noten_26.docx")
+DESTINATION_PATH = Path(__file__).parent.parent / "chordpro_docs"
 
 def main():
     doc = Document(str(SOURCE_PATH))

@@ -15,18 +15,32 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,0,0,0,0,0">
      <item>
-      <widget class="QToolButton" name="toolButton">
+      <widget class="QToolButton" name="edit_title_button">
        <property name="text">
-        <string>Format</string>
+        <string>Edit Title</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QToolButton" name="toolButton_2">
+      <widget class="QToolButton" name="edit_key_button">
        <property name="text">
-        <string>Format</string>
+        <string>Edit Key</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="edit_tempo_button">
+       <property name="text">
+        <string>Edit Tempo</string>
+       </property>
+      </widget>
+     </item>
+     <item alignment="Qt::AlignmentFlag::AlignLeft">
+      <widget class="QToolButton" name="edit_duration_button">
+       <property name="text">
+        <string>Edit Duration</string>
        </property>
       </widget>
      </item>

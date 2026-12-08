@@ -76,14 +76,25 @@ class SongDocx:
 
         sections = []
         current_section = []
+
         for c in content[1:]:
-            matches = re.findall(r"\[(.*?)]", c.text)
-            if matches:
+            lines = c.text.split("\n")
+
+            # Check whether the paragraph starts with a section heading
+            if re.match(r"^\s*\[.*?]", lines[0]):
                 if current_section:
                     sections.append(current_section)
-                current_section = [c]
+
+                # First line is the section heading
+                current_section = [lines[0]]
+
+                # Everything after the first line belongs to the content
+                if len(lines) > 1:
+                    current_section.extend(lines[1:])
+
             else:
-                current_section.append(c)
+                current_section.extend(lines)
+
         sections.append(current_section)
         self.sections = [Section(s) for s in sections]
 
@@ -92,12 +103,17 @@ class SongDocx:
 
 
 class Section:
-    def __init__(self, content: list[Paragraph]):
-        self.type = content[0] if "[" in content[0].text and "]" in content[0].text else None
+    def __init__(self, content: list[str]):
+        self.type = content[0] if (
+            content[0].startswith("[") and content[0].endswith("]")
+        ) else None
 
         self.content = content[1:] if self.type else content
 
-        lines = [c.text.replace("\n", " ").replace("\t", "     ") for c in self.content]
+        lines = [
+            c.replace("\t", "     ")
+            for c in self.content
+        ]
         lines_is_chord = [is_chord(l) for l in lines]
 
         combined_lines = []
@@ -127,10 +143,10 @@ class Section:
         chorus = ["Chorus", "Refrain", "Kehrvers"]
         verse = ["Vers", "Strophe"]
         if self.type:
-            new_type = self.type.text.replace("[", "").replace("]", "")
-            if any(c in self.type.text for c in chorus):
+            new_type = self.type.replace("[", "").replace("]", "")
+            if any(c in self.type for c in chorus):
                 combined_text = f"{{soc: {new_type}}}\n{combined_text}\n{{eoc}}"
-            elif any(v in self.type.text for v in verse):
+            elif any(v in self.type for v in verse):
                 combined_text = f"{{sov: {new_type}}}\n{combined_text}\n{{eov}}"
             else:
                 combined_text = f"{{c: {new_type}}}\n{combined_text}"

@@ -30,7 +30,10 @@ class Chordzilla(QMainWindow):
 
     @Slot()
     def open_file(self):
-        filepath, file_contents = open_chordpro(self)
+        initial_path = Path(__file__).parent.parent / "chordpro_docs"
+        if not initial_path.exists():
+            initial_path = None
+        filepath, file_contents = open_chordpro(self, initial_path=initial_path)
         if filepath and file_contents:
             self.opened_filename = filepath
             self.ui.editor.set_text(file_contents)
